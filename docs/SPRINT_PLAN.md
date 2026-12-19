@@ -110,7 +110,7 @@ A frontend sprint starts when the matching backend endpoints exist in `/openapi.
 
 ### Screens
 - [x] Shared UI primitives in `components/ui/`: button (variants, loading), input, label, text field, field error, form message, card
-- [ ] `/login`: email and password form, magic link option, error messages, `next` redirect preserved
+- [x] `/login`: email and password form, magic link option, error messages, `next` redirect preserved
 - [ ] `/signup`: name, email, password, confirmation message
 - [ ] App shell layout: header with logo, nav (Practice, Papers, Progress), user menu with sign out
 - [ ] Role-aware nav: Review for teachers and admins, Admin for admins
