@@ -117,7 +117,7 @@ A frontend sprint starts when the matching backend endpoints exist in `/openapi.
 - [x] `/subjects`: lists Maths 4024 and Physics 5054 from the API
 - [x] `/subjects/[code]`: topic list with syllabus points from the API (collapsible per topic, 404 for unknown codes)
 - [x] `/account`: edit name and school (`PATCH /v1/me`), field errors from local validation and the API's 400
-- [ ] Friendly 404, error and loading pages
+- [x] Friendly 404, error and loading pages (inline Suspense skeletons per page instead of route-level `loading.tsx`)
 
 ### API client
 - [x] Add `openapi-typescript` and `openapi-fetch`, script `npm run api:types` that regenerates types from the backend's `/openapi.json` into `lib/api/schema.d.ts` (committed, so CI never needs the backend)
