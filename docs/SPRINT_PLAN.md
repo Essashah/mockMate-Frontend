@@ -126,9 +126,9 @@ A frontend sprint starts when the matching backend endpoints exist in `/openapi.
 - [x] Switch `getCurrentUser` to read the profile from `GET /v1/me` so the frontend has no direct table queries
 
 ### Tests and CI
-- [ ] Vitest tests for the API error mapper and the form schemas
+- [x] Vitest tests for the API error mapper and the form schemas
 - [ ] Playwright smoke test: sign up, log in, see subjects, sign out
-- [ ] GitHub Actions: `npm ci`, lint, typecheck, test, build
+- [x] GitHub Actions: `npm ci`, lint, typecheck, test, build
 
 ### Exit
 - [ ] Sign up, log in, subjects, topics and sign out work end to end against the real backend
@@ -287,7 +287,7 @@ A frontend sprint starts when the matching backend endpoints exist in `/openapi.
 
 ## CI
 
-- [ ] GitHub Actions: install, lint, typecheck, unit tests, build (Sprint 1)
+- [x] GitHub Actions: install, lint, typecheck, unit tests, build (Sprint 1)
 - [ ] Playwright smoke test in CI against a preview or test backend (Sprint 4)
 - [ ] Lighthouse check on the landing page (Sprint 7)
 
