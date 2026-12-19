@@ -9,7 +9,7 @@ Legend: `[x]` done, `[ ]` to do. Tick items off in the PR that completes them.
 | Sprint | Frontend status |
 | --- | --- |
 | Sprint 0: Repo, tooling, hosting | In progress (baseline pushed, hosting open) |
-| Sprint 1: Auth and app shell | In progress (session layer done, screens next) |
+| Sprint 1: Auth and app shell | Done on `sprint-1/auth-shell`, awaiting PR |
 | Sprint 2: Design system and landing page | Not started |
 | Sprint 3: Teacher review queue | Not started |
 | Sprint 4: Practice | Not started |
@@ -127,13 +127,13 @@ A frontend sprint starts when the matching backend endpoints exist in `/openapi.
 
 ### Tests and CI
 - [x] Vitest tests for the API error mapper and the form schemas
-- [ ] Playwright smoke test: sign up, log in, see subjects, sign out
+- [x] Playwright smoke test: sign up, log in, see subjects, sign out (local only, 360px)
 - [x] GitHub Actions: `npm ci`, lint, typecheck, test, build
 
 ### Exit
-- [ ] Sign up, log in, subjects, topics and sign out work end to end against the real backend
-- [ ] A logged-out visit to `/subjects` lands on `/login?next=/subjects`
-- [ ] A student cannot open `/review` or `/admin`
+- [x] Sign up, log in, subjects, topics and sign out work end to end against the real backend
+- [x] A logged-out visit to `/subjects` lands on `/login?next=/subjects`
+- [x] A student cannot open `/review` or `/admin`
 
 ---
 
