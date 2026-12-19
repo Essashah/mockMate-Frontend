@@ -116,7 +116,7 @@ A frontend sprint starts when the matching backend endpoints exist in `/openapi.
 - [x] Role-aware nav: Review for teachers and admins, Admin for admins (cosmetic; pages enforce roles)
 - [x] `/subjects`: lists Maths 4024 and Physics 5054 from the API
 - [x] `/subjects/[code]`: topic list with syllabus points from the API (collapsible per topic, 404 for unknown codes)
-- [ ] `/account`: edit name and school (`PATCH /v1/me`)
+- [x] `/account`: edit name and school (`PATCH /v1/me`), field errors from local validation and the API's 400
 - [ ] Friendly 404, error and loading pages
 
 ### API client
