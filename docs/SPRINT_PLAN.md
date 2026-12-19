@@ -109,7 +109,7 @@ A frontend sprint starts when the matching backend endpoints exist in `/openapi.
 - [x] `app/auth/callback/route.ts`: exchanges the email or magic link code for a session
 
 ### Screens
-- [ ] Shared UI primitives in `components/ui.tsx`: button, input, label, form error, card
+- [x] Shared UI primitives in `components/ui/`: button (variants, loading), input, label, text field, field error, form message, card
 - [ ] `/login`: email and password form, magic link option, error messages, `next` redirect preserved
 - [ ] `/signup`: name, email, password, confirmation message
 - [ ] App shell layout: header with logo, nav (Practice, Papers, Progress), user menu with sign out
