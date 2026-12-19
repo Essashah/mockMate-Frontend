@@ -3,47 +3,29 @@ import "server-only";
 import { redirect } from "next/navigation";
 import { cache } from "react";
 
-import type { Database } from "@/lib/supabase/database.types";
+import { getApi, unwrap } from "@/lib/api/server";
+import type { Profile, UserRole } from "@/lib/api/types";
 import { createClient } from "@/lib/supabase/server";
 
-export type UserRole = Database["public"]["Enums"]["user_role"];
-
-export type CurrentUser = {
-  id: string;
-  email: string | null;
-  fullName: string | null;
-  role: UserRole;
-  isPaid: boolean;
-};
+export type { UserRole };
+export type CurrentUser = Profile;
 
 export const STAFF_ROLES: readonly UserRole[] = ["teacher", "admin"];
 
-// cache() makes a layout and its page share one lookup per request instead of querying twice.
+// cache() makes a layout and its page share one lookup per request instead of calling the API twice.
 export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
   const supabase = await createClient();
 
+  // getClaims verifies the JWT, so a forged cookie never reaches the API call below.
   const { data } = await supabase.auth.getClaims();
-  const claims = data?.claims;
-  if (!claims?.sub) {
+  if (!data?.claims?.sub) {
     return null;
   }
 
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("full_name, role, is_paid")
-    .eq("id", claims.sub)
-    .single();
-  if (!profile) {
-    return null;
-  }
-
-  return {
-    id: claims.sub,
-    email: claims.email ?? null,
-    fullName: profile.full_name,
-    role: profile.role,
-    isPaid: profile.is_paid,
-  };
+  // A missing profile (404) is thrown rather than returned as null: null would send a
+  // signed-in user to /login, which proxy.ts redirects straight back here.
+  const api = await getApi();
+  return unwrap(api.GET("/v1/me"));
 });
 
 export async function requireUser(): Promise<CurrentUser> {

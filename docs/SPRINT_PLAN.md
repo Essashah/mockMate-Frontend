@@ -123,7 +123,7 @@ A frontend sprint starts when the matching backend endpoints exist in `/openapi.
 - [x] Add `openapi-typescript` and `openapi-fetch`, script `npm run api:types` that regenerates types from the backend's `/openapi.json` into `lib/api/schema.d.ts` (committed, so CI never needs the backend)
 - [x] `lib/api/server.ts`: server-side client that attaches the session access token; `lib/api/errors.ts` maps error responses to a typed `ApiError` and handles 401 by clearing the session and redirecting to `/login`
 - [x] `NEXT_PUBLIC_API_URL` documented and validated in `lib/env.ts`
-- [ ] Switch `getCurrentUser` to read the profile from `GET /v1/me` so the frontend has no direct table queries
+- [x] Switch `getCurrentUser` to read the profile from `GET /v1/me` so the frontend has no direct table queries
 
 ### Tests and CI
 - [ ] Vitest tests for the API error mapper and the form schemas
