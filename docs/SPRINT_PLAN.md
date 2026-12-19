@@ -9,7 +9,7 @@ Legend: `[x]` done, `[ ]` to do. Tick items off in the PR that completes them.
 | Sprint | Frontend status |
 | --- | --- |
 | Sprint 0: Repo, tooling, hosting | In progress (baseline pushed, hosting open) |
-| Sprint 1: Auth and app shell | In progress (session layer done, screens next) |
+| Sprint 1: Auth and app shell | Done on `sprint-1/auth-shell`, awaiting PR |
 | Sprint 2: Design system and landing page | Not started |
 | Sprint 3: Teacher review queue | Not started |
 | Sprint 4: Practice | Not started |
@@ -109,31 +109,31 @@ A frontend sprint starts when the matching backend endpoints exist in `/openapi.
 - [x] `app/auth/callback/route.ts`: exchanges the email or magic link code for a session
 
 ### Screens
-- [ ] Shared UI primitives in `components/ui.tsx`: button, input, label, form error, card
-- [ ] `/login`: email and password form, magic link option, error messages, `next` redirect preserved
-- [ ] `/signup`: name, email, password, confirmation message
-- [ ] App shell layout: header with logo, nav (Practice, Papers, Progress), user menu with sign out
-- [ ] Role-aware nav: Review for teachers and admins, Admin for admins
-- [ ] `/subjects`: lists Maths 4024 and Physics 5054 from the API
-- [ ] `/subjects/[code]`: topic list with syllabus points from the API
-- [ ] `/account`: edit name and school (`PATCH /v1/me`)
-- [ ] Friendly 404, error and loading pages
+- [x] Shared UI primitives in `components/ui/`: button (variants, loading), input, label, text field, field error, form message, card
+- [x] `/login`: email and password form, magic link option, error messages, `next` redirect preserved
+- [x] `/signup`: name, email, password, confirmation message
+- [x] App shell layout: header with logo, nav (Subjects, Practice, Papers, Progress), user menu with sign out, mobile menu at 360px
+- [x] Role-aware nav: Review for teachers and admins, Admin for admins (cosmetic; pages enforce roles)
+- [x] `/subjects`: lists Maths 4024 and Physics 5054 from the API
+- [x] `/subjects/[code]`: topic list with syllabus points from the API (collapsible per topic, 404 for unknown codes)
+- [x] `/account`: edit name and school (`PATCH /v1/me`), field errors from local validation and the API's 400
+- [x] Friendly 404, error and loading pages (inline Suspense skeletons per page instead of route-level `loading.tsx`)
 
 ### API client
-- [ ] Add `openapi-typescript` and `openapi-fetch`, script `npm run api:types` that regenerates types from the backend's `/openapi.json`
-- [ ] `lib/api.ts`: server-side client that attaches the session access token, maps error responses to typed errors, handles 401 by redirecting to `/login`
-- [ ] `NEXT_PUBLIC_API_URL` documented and validated in `lib/env.ts`
-- [ ] Switch `getCurrentUser` to read the profile from `GET /v1/me` so the frontend has no direct table queries
+- [x] Add `openapi-typescript` and `openapi-fetch`, script `npm run api:types` that regenerates types from the backend's `/openapi.json` into `lib/api/schema.d.ts` (committed, so CI never needs the backend)
+- [x] `lib/api/server.ts`: server-side client that attaches the session access token; `lib/api/errors.ts` maps error responses to a typed `ApiError` and handles 401 by clearing the session and redirecting to `/login`
+- [x] `NEXT_PUBLIC_API_URL` documented and validated in `lib/env.ts`
+- [x] Switch `getCurrentUser` to read the profile from `GET /v1/me` so the frontend has no direct table queries
 
 ### Tests and CI
-- [ ] Vitest tests for the API error mapper and the form schemas
-- [ ] Playwright smoke test: sign up, log in, see subjects, sign out
-- [ ] GitHub Actions: `npm ci`, lint, typecheck, test, build
+- [x] Vitest tests for the API error mapper and the form schemas
+- [x] Playwright smoke test: sign up, log in, see subjects, sign out (local only, 360px)
+- [x] GitHub Actions: `npm ci`, lint, typecheck, test, build
 
 ### Exit
-- [ ] Sign up, log in, subjects, topics and sign out work end to end against the real backend
-- [ ] A logged-out visit to `/subjects` lands on `/login?next=/subjects`
-- [ ] A student cannot open `/review` or `/admin`
+- [x] Sign up, log in, subjects, topics and sign out work end to end against the real backend
+- [x] A logged-out visit to `/subjects` lands on `/login?next=/subjects`
+- [x] A student cannot open `/review` or `/admin`
 
 ---
 
@@ -287,7 +287,7 @@ A frontend sprint starts when the matching backend endpoints exist in `/openapi.
 
 ## CI
 
-- [ ] GitHub Actions: install, lint, typecheck, unit tests, build (Sprint 1)
+- [x] GitHub Actions: install, lint, typecheck, unit tests, build (Sprint 1)
 - [ ] Playwright smoke test in CI against a preview or test backend (Sprint 4)
 - [ ] Lighthouse check on the landing page (Sprint 7)
 
@@ -306,5 +306,5 @@ A frontend sprint starts when the matching backend endpoints exist in `/openapi.
 
 - [ ] Production domain, needed by Week 7 (earlier if Vercel previews need a stable name)
 - [ ] Logo and brand colours, needed by Week 2
-- [ ] Whether to use `openapi-typescript` and `openapi-fetch` for the API client (recommended), needed by Week 1
+- [x] Whether to use `openapi-typescript` and `openapi-fetch` for the API client: yes (Sprint 1)
 - [ ] Privacy policy and terms wording, needed by Week 7

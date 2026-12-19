@@ -29,13 +29,15 @@ The backend should be running on `http://localhost:4000` for anything beyond log
 | `npm run lint` | ESLint |
 | `npm run typecheck` | TypeScript, no emit |
 | `npm test` | Vitest unit tests |
-| `npm run test:e2e` | Playwright end-to-end tests |
+| `npm run test:e2e` | Playwright smoke test (local only: needs the backend on `:4000`; creates a throwaway `e2e+<timestamp>@mockmate.test` user) |
+| `npm run api:types` | Regenerate `lib/api/schema.d.ts` from the running backend's `/openapi.json`; commit the result |
 
 ## Layout
 
 ```text
-app/          routes (pages, layouts, server actions, auth callback)
-components/   shared UI
-lib/          env validation, Supabase clients, auth helpers
+app/          routes: (auth) login/signup, (app) signed-in pages, auth callback
+components/   shared UI (ui/ primitives, app-shell/ header and navigation)
+lib/          env validation, Supabase clients, auth helpers, typed API client (lib/api)
+e2e/          Playwright smoke test
 proxy.ts      session refresh and login redirect (Next.js 16 proxy)
 ```
