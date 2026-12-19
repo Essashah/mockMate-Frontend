@@ -1,6 +1,7 @@
 import "server-only";
 
 import { createServerClient } from "@supabase/ssr";
+import { io } from "next/cache";
 import { cookies } from "next/headers";
 
 import { publicEnv } from "@/lib/env";
@@ -10,6 +11,9 @@ import type { Database } from "./database.types";
 // Create one client per request; never share it across requests.
 export async function createClient() {
   const cookieStore = await cookies();
+  // Supabase checks token expiry with Date.now(); Cache Components rejects clock reads while
+  // prerendering, so mark everything after this as request-time. Resolves instantly at runtime.
+  await io();
 
   return createServerClient<Database>(
     publicEnv.NEXT_PUBLIC_SUPABASE_URL,
