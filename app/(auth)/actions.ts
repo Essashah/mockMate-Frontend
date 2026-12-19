@@ -2,33 +2,12 @@
 
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { z } from "zod";
-
 import { safeNextPath } from "@/lib/safe-redirect";
 import { createClient } from "@/lib/supabase/server";
 
+import { firstIssue, magicLinkSchema, signInSchema, signUpSchema } from "./schemas";
+
 export type AuthFormState = { error?: string; message?: string } | undefined;
-
-const signInSchema = z.object({
-  email: z.email("Enter a valid email address."),
-  password: z.string().min(1, "Enter your password."),
-  next: z.string().optional(),
-});
-
-const signUpSchema = z.object({
-  fullName: z.string().trim().min(2, "Enter your full name.").max(100),
-  email: z.email("Enter a valid email address."),
-  password: z.string().min(8, "Password must be at least 8 characters."),
-});
-
-const magicLinkSchema = z.object({
-  email: z.email("Enter a valid email address."),
-  next: z.string().optional(),
-});
-
-function firstIssue(error: z.ZodError) {
-  return error.issues[0]?.message ?? "Invalid input.";
-}
 
 // Links in auth emails must point back to this site's /auth/callback route.
 async function callbackUrl(next?: string) {
@@ -79,7 +58,15 @@ export async function signUp(
     },
   });
   if (error) {
-    return { error: error.message };
+    // Supabase's raw message says "User already registered", which reveals accounts.
+    // Only password-strength and rate-limit errors are safe and useful to pass through.
+    if (error.code === "weak_password") {
+      return { error: "Choose a stronger password: at least 8 characters, not a common one." };
+    }
+    if (error.status === 429) {
+      return { error: "Too many attempts. Please wait a minute and try again." };
+    }
+    return { error: "We couldn't create your account. Check your details or log in instead." };
   }
 
   // With email confirmation on, there is no session until the user clicks the email link.
