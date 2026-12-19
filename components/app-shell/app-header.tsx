@@ -6,6 +6,7 @@ import { requireUser } from "@/lib/auth";
 import { DesktopNav } from "./desktop-nav";
 import { PRIMARY_LINKS, linksForRole } from "./links";
 import { MobileNav } from "./mobile-nav";
+import { NavList } from "./nav-list";
 import { UserMenu, type ShellUser } from "./user-menu";
 
 export function AppHeader() {
@@ -42,7 +43,7 @@ async function UserNav() {
 function HeaderFallback() {
   return (
     <>
-      <DesktopNav links={PRIMARY_LINKS} />
+      <NavList links={PRIMARY_LINKS} />
       <div className="ml-auto flex items-center" aria-hidden="true">
         <div className="hidden h-10 w-36 animate-pulse rounded-full bg-slate-100 md:block" />
         <div className="size-11 animate-pulse rounded-lg bg-slate-100 md:hidden" />
