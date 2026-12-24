@@ -1,8 +1,9 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 
+import { ctaStyles } from "@/components/marketing/cta";
+import { PenUnderline } from "@/components/marketing/pen";
 import { ResultPreview } from "@/components/marketing/result-preview";
-import { buttonStyles } from "@/components/ui/button";
 
 function delay(ms: number) {
   return { "--rise-delay": `${ms}ms` } as CSSProperties;
@@ -11,41 +12,51 @@ function delay(ms: number) {
 export function Hero() {
   return (
     <section className="relative overflow-hidden">
-      {/* Faint ruled lines, like exam paper. */}
+      {/* Exam paper, after dark: faint ruled lines and a red margin. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgba(15,23,42,0.045)_1px,transparent_1px)] bg-[size:100%_40px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgba(236,232,225,0.045)_1px,transparent_1px)] bg-[size:100%_44px] [mask-image:linear-gradient(to_bottom,black_30%,transparent)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 left-3 w-px bg-marker/40 sm:left-6 lg:left-10 [mask-image:linear-gradient(to_bottom,black_40%,transparent)]"
       />
 
-      <div className="relative mx-auto grid w-full max-w-6xl gap-14 px-5 pt-14 pb-20 sm:px-8 sm:pt-20 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-16 lg:pt-24 lg:pb-28">
+      <div className="relative mx-auto grid w-full max-w-7xl gap-16 px-5 pt-16 pb-24 sm:px-8 sm:pt-24 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-12 lg:pt-28 lg:pb-32">
         <div>
-          <p className="animate-rise font-marks text-xs tracking-[0.16em] text-slate-500 uppercase">
-            Cambridge O Level · Maths 4024 · Physics 5054
+          <p className="animate-rise font-marks text-[11px] tracking-[0.18em] text-bone-dim uppercase marks-narrow">
+            Cambridge O Level <span className="text-marker">/</span> Maths 4024{" "}
+            <span className="text-marker">/</span> Physics 5054
           </p>
 
           <h1
-            className="mt-6 animate-rise font-display text-balance text-[3.25rem] leading-[0.95] tracking-tight text-slate-900 sm:text-7xl lg:text-[5.5rem]"
+            className="mt-7 animate-rise font-display-tight text-[3.9rem] leading-[0.88] font-bold text-balance text-bone sm:text-8xl lg:text-[7.5rem]"
             style={delay(90)}
           >
-            Know your grade <em className="text-brand-700">before</em> the exam.
+            Know your grade{" "}
+            <span className="relative inline-block text-marker">
+              before
+              <PenUnderline immediate delay={1} className="absolute -bottom-[0.06em] left-0 h-[0.14em] w-full" />
+            </span>{" "}
+            the exam.
           </h1>
 
-          <p className="mt-7 max-w-lg animate-rise text-lg leading-relaxed text-slate-600" style={delay(180)}>
+          <p className="mt-9 max-w-md animate-rise text-lg leading-relaxed text-bone-muted" style={delay(180)}>
             Sit exam-style papers against the clock, get them marked the moment you submit, and see exactly where
             every mark was lost.
           </p>
 
-          <div className="mt-9 flex animate-rise flex-col gap-3 sm:flex-row" style={delay(270)}>
-            <Link href="/signup" className={buttonStyles({ className: "h-12 bg-slate-900 px-7 hover:bg-slate-800" })}>
+          <div className="mt-10 flex animate-rise flex-col gap-3 sm:flex-row" style={delay(270)}>
+            <Link href="/signup" className={ctaStyles("solid")}>
               Start practising free
             </Link>
-            <a href="#how-it-works" className={buttonStyles({ variant: "secondary", className: "h-12 px-7" })}>
+            <a href="#how-it-works" className={ctaStyles("outline")}>
               See how it works
             </a>
           </div>
 
-          <p className="mt-5 animate-rise text-sm text-slate-500" style={delay(360)}>
-            Free during the pilot. No card needed.
+          <p className="mt-6 animate-rise font-marks text-[11px] tracking-[0.14em] text-bone-dim uppercase marks-narrow" style={delay(360)}>
+            Free during the pilot <span className="text-marker">·</span> No card needed
           </p>
         </div>
 
