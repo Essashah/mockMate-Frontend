@@ -5,14 +5,17 @@ import { cx } from "@/lib/cx";
 type LogoProps = {
   href?: string;
   className?: string;
+  /** "light" for dark backgrounds such as the marketing pages. */
+  tone?: "dark" | "light";
 };
 
-export function Logo({ href = "/", className }: LogoProps) {
+export function Logo({ href = "/", className, tone = "dark" }: LogoProps) {
   return (
     <Link
       href={href}
       className={cx(
-        "inline-flex items-center gap-2 rounded-md text-lg font-semibold tracking-tight text-slate-900",
+        "inline-flex items-center gap-2 rounded-md text-lg font-semibold tracking-tight",
+        tone === "light" ? "text-bone" : "text-slate-900",
         "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600",
         className,
       )}
