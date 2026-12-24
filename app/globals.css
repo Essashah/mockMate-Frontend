@@ -15,6 +15,19 @@
   --color-brand-700: #0f766e;
   --color-brand-800: #115e59;
   --color-brand-900: #134e4a;
+
+  /* Marketing palette: exam-hall black, paper white and the examiner's red pen. */
+  --color-ink-950: #0a0a0a;
+  --color-ink-900: #111111;
+  --color-ink-850: #161616;
+  --color-ink-800: #1e1e1e;
+  --color-ink-700: #2b2b2b;
+  --color-bone: #ece8e1;
+  --color-bone-muted: #a8a39b;
+  --color-bone-dim: #8a857d;
+  --color-paper: #f1ede6;
+  --color-marker: #ff4d2e;
+  --color-marker-soft: #ff7a5f;
 }
 
 @layer base {
@@ -47,4 +60,17 @@
   @media (prefers-reduced-motion: reduce) {
     animation: none;
   }
+}
+
+/* Display type: Bricolage at its condensed width and large optical size. */
+@utility font-display-tight {
+  font-family: var(--font-display);
+  font-stretch: 78%;
+  font-variation-settings: "opsz" 96;
+  letter-spacing: -0.035em;
+}
+
+/* Martian Mono a touch narrower, so marks sit neatly in columns. */
+@utility marks-narrow {
+  font-stretch: 87.5%;
 }
