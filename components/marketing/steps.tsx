@@ -39,7 +39,7 @@ export function Steps() {
                 {String(index + 1).padStart(2, "0")}
               </span>
               <h3 className="mt-12 text-xl font-semibold text-bone">{step.title}</h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-bone-muted">{step.body}</p>
+              <p className="mt-3 font-prose text-[17px] leading-relaxed text-bone-muted">{step.body}</p>
             </RevealItem>
           ))}
         </RevealGroup>
