@@ -7,31 +7,45 @@ type LogoProps = {
   className?: string;
   /** "light" for dark backgrounds such as the marketing pages. */
   tone?: "dark" | "light";
+  /** Draw the mark in like a pen stroke when the page loads. */
+  animated?: boolean;
 };
 
-export function Logo({ href = "/", className, tone = "dark" }: LogoProps) {
+/**
+ * The MockMate mark: an M whose last stroke rises into an examiner's tick.
+ * Drawn as one stroke so it can be animated like a pen.
+ */
+export function LogoMark({ className, animated = false }: { className?: string; animated?: boolean }) {
+  return (
+    <svg
+      viewBox="0 0 32 32"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={4}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={cx("text-marker", className)}
+    >
+      <path d="M5 27V7l11 13L29 3" pathLength={1} className={animated ? "animate-draw" : undefined} />
+    </svg>
+  );
+}
+
+export function Logo({ href = "/", className, tone = "dark", animated = false }: LogoProps) {
   return (
     <Link
       href={href}
+      aria-label="MockMate home"
       className={cx(
-        "inline-flex items-center gap-2 rounded-md text-lg font-semibold tracking-tight",
+        "inline-flex items-center gap-2 rounded-md font-display-tight text-[1.4rem] leading-none font-bold",
+        "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-marker",
         tone === "light" ? "text-bone" : "text-slate-900",
-        "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600",
         className,
       )}
     >
-      <span
-        className={cx(
-          "grid size-7 place-items-center rounded-md",
-          tone === "light" ? "bg-marker text-ink-950" : "bg-brand-700 text-white",
-        )}
-        aria-hidden="true"
-      >
-        <svg viewBox="0 0 16 16" className="size-4" fill="none">
-          <path d="M3.5 8.5 6.5 11.5 12.5 4.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </span>
-      MockMate
+      <LogoMark animated={animated} className="size-6" />
+      <span aria-hidden="true">MockMate</span>
     </Link>
   );
 }

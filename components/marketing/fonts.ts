@@ -1,6 +1,6 @@
 import { Bricolage_Grotesque, Hanken_Grotesk, Kalam, Martian_Mono } from "next/font/google";
 
-// Marketing pages only: the signed-in app keeps Inter so its screens stay light.
+// Marketing pages only, except Bricolage: the root layout also loads it for the logo wordmark.
 
 // Headlines. The width axis gives the condensed cut used for display sizes.
 export const bricolage = Bricolage_Grotesque({
@@ -32,4 +32,4 @@ export const kalam = Kalam({
   display: "swap",
 });
 
-export const marketingFontVariables = [bricolage, hanken, martian, kalam].map((font) => font.variable).join(" ");
+export const marketingFontVariables = [hanken, martian, kalam].map((font) => font.variable).join(" ");

@@ -71,6 +71,25 @@
   }
 }
 
+/* The logo's pen stroke drawing itself in. Paths using it set pathLength="1". */
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@utility animate-draw {
+  stroke-dasharray: 1;
+  animation: draw 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.15s both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
 /* Display type: Bricolage at its condensed width and large optical size. */
 @utility font-display-tight {
   font-family: var(--font-display);
