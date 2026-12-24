@@ -9,7 +9,15 @@ const LINKS = [
   { href: "/signup", label: "Sign up" },
 ];
 
-export function SiteFooter() {
+// Cached so the page stays static; the year is fixed at build or revalidation time.
+async function copyrightYear() {
+  "use cache";
+  return new Date().getFullYear();
+}
+
+export async function SiteFooter() {
+  const year = await copyrightYear();
+
   return (
     <footer className="border-t border-stone-200 bg-white">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-5 py-10 sm:px-8 md:flex-row md:items-center md:justify-between">
@@ -32,7 +40,7 @@ export function SiteFooter() {
         </nav>
       </div>
       <div className="mx-auto w-full max-w-6xl border-t border-stone-200 px-5 py-6 text-xs text-slate-500 sm:px-8">
-        © {new Date().getFullYear()} MockMate. Not affiliated with Cambridge International.
+        © {year} MockMate. Not affiliated with Cambridge International.
       </div>
     </footer>
   );
