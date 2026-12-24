@@ -13,7 +13,14 @@ type SectionHeadingProps = {
   className?: string;
 };
 
-export function SectionHeading({ id, eyebrow, title, lede, tone = "ink", className }: SectionHeadingProps) {
+export function SectionHeading({
+  id,
+  eyebrow,
+  title,
+  lede,
+  tone = "ink",
+  className,
+}: SectionHeadingProps) {
   const paper = tone === "paper";
   return (
     <Reveal className={cx("max-w-3xl", className)}>
@@ -36,7 +43,12 @@ export function SectionHeading({ id, eyebrow, title, lede, tone = "ink", classNa
         {title}
       </h2>
       {lede && (
-        <p className={cx("mt-6 max-w-xl text-lg leading-relaxed", paper ? "text-ink-700" : "text-bone-muted")}>
+        <p
+          className={cx(
+            "mt-6 max-w-xl font-prose text-xl leading-[1.55] sm:text-[1.35rem]",
+            paper ? "text-ink-700" : "text-bone-muted",
+          )}
+        >
           {lede}
         </p>
       )}
