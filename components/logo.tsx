@@ -37,7 +37,7 @@ export function Logo({ href = "/", className, tone = "dark", animated = false }:
     <Link
       href={href}
       className={cx(
-        "inline-flex items-center gap-2 rounded-md font-display-tight text-[1.4rem] leading-none font-bold",
+        "inline-flex items-center gap-2 rounded-md font-wordmark text-xl leading-none",
         "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-marker",
         tone === "light" ? "text-bone" : "text-slate-900",
         className,

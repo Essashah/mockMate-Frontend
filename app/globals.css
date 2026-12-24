@@ -101,6 +101,15 @@
   letter-spacing: -0.035em;
 }
 
+/* The logo wordmark: Bricolage at a wider cut than headlines, so it stays legible small. */
+@utility font-wordmark {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-stretch: 92%;
+  font-variation-settings: "opsz" 24;
+  letter-spacing: -0.02em;
+}
+
 /* Martian Mono a touch narrower, so marks sit neatly in columns. */
 @utility marks-narrow {
   font-stretch: 87.5%;
