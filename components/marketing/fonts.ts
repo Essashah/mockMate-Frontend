@@ -1,4 +1,4 @@
-import { Bricolage_Grotesque, Hanken_Grotesk, Kalam, Martian_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Fraunces, Kalam, Martian_Mono } from "next/font/google";
 
 // Marketing pages only, except Bricolage: the root layout also loads it for the logo wordmark.
 
@@ -10,9 +10,12 @@ export const bricolage = Bricolage_Grotesque({
   display: "swap",
 });
 
-export const hanken = Hanken_Grotesk({
-  variable: "--font-hanken",
+// Descriptive paragraphs. The soft axis rounds its edges so it reads warm rather than formal.
+export const fraunces = Fraunces({
+  variable: "--font-fraunces",
   subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["SOFT", "opsz"],
   display: "swap",
 });
 
@@ -32,4 +35,4 @@ export const kalam = Kalam({
   display: "swap",
 });
 
-export const marketingFontVariables = [hanken, martian, kalam].map((font) => font.variable).join(" ");
+export const marketingFontVariables = [fraunces, martian, kalam].map((font) => font.variable).join(" ");

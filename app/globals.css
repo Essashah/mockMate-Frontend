@@ -6,7 +6,9 @@
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-bricolage, ui-sans-serif), ui-sans-serif, system-ui, sans-serif;
-  --font-body: var(--font-hanken, var(--font-inter)), ui-sans-serif, system-ui, sans-serif;
+  /* Bricolage again for UI text: its optical size axis switches to the text cut at small sizes. */
+  --font-body: var(--font-bricolage, var(--font-inter)), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces, ui-serif), ui-serif, Georgia, serif;
   --font-marks: var(--font-martian, ui-monospace), ui-monospace, SFMono-Regular, monospace;
   --font-pen: var(--font-kalam, cursive), cursive;
 }
@@ -108,6 +110,13 @@
   font-stretch: 92%;
   font-variation-settings: "opsz" 24;
   letter-spacing: -0.02em;
+}
+
+/* Descriptive paragraphs: Fraunces, light and soft. */
+@utility font-prose {
+  font-family: var(--font-serif);
+  font-weight: 350;
+  font-variation-settings: "SOFT" 100;
 }
 
 /* Martian Mono a touch narrower, so marks sit neatly in columns. */
