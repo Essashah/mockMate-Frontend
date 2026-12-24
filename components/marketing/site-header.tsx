@@ -68,9 +68,11 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-1 sm:gap-2">
-          <Link href="/login" className={cx(ctaStyles("quiet", "sm"), "hidden sm:inline-flex")}>
-            Log in
-          </Link>
+          <div className="hidden sm:block">
+            <Link href="/login" className={ctaStyles("quiet", "sm")}>
+              Log in
+            </Link>
+          </div>
           <Link href="/signup" className={ctaStyles("solid", "sm")}>
             Start free
           </Link>
