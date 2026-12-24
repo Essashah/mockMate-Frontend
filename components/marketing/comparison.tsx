@@ -11,29 +11,29 @@ const ROWS = [
 
 export function Comparison() {
   return (
-    <section aria-labelledby="why" className="bg-slate-950 text-white">
-      <div className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+    <section aria-labelledby="why" className="bg-paper text-ink-950">
+      <div className="mx-auto w-full max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
         <SectionHeading
           id="why"
-          tone="dark"
+          tone="paper"
           eyebrow="Why MockMate"
           title="Practice that answers back."
           lede="Academies and past-paper sites give you questions. MockMate tells you how you did on them, and what to do next."
         />
 
-        <div className="mt-14 lg:mt-20">
-          <div className="hidden grid-cols-2 gap-10 border-b border-white/10 pb-4 font-marks text-xs tracking-[0.14em] text-slate-400 uppercase sm:grid">
+        <div className="mt-16 lg:mt-24">
+          <div className="hidden grid-cols-2 gap-10 border-b border-ink-950/15 pb-4 font-marks text-[11px] tracking-[0.16em] text-ink-700 uppercase marks-narrow sm:grid">
             <p>The usual way</p>
             <p>With MockMate</p>
           </div>
-          <RevealGroup className="divide-y divide-white/10">
+          <RevealGroup className="divide-y divide-ink-950/15">
             {ROWS.map((row) => (
-              <RevealItem key={row.usual} className="grid gap-2 py-6 sm:grid-cols-2 sm:gap-10">
-                <p className="text-slate-400 line-through decoration-slate-500">
+              <RevealItem key={row.usual} className="grid gap-2 py-7 sm:grid-cols-2 sm:items-baseline sm:gap-10">
+                <p className="text-ink-700 line-through decoration-marker decoration-2">
                   <span className="sr-only">The usual way: </span>
                   {row.usual}
                 </p>
-                <p className="text-lg text-white">
+                <p className="font-display-tight text-3xl leading-tight font-semibold sm:text-4xl">
                   <span className="sr-only">With MockMate: </span>
                   {row.mockmate}
                 </p>
