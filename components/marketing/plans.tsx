@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { Reveal } from "@/components/marketing/motion";
 import { SectionHeading } from "@/components/marketing/section-heading";
-import { buttonStyles } from "@/components/ui/button";
+import { ctaStyles } from "@/components/marketing/cta";
 
 // Mirrors the feature table in the backend's MVP plan. Keep both in step.
 const FEATURES = [
@@ -39,8 +39,8 @@ const PLANS = [
 
 export function Plans() {
   return (
-    <section aria-labelledby="plans" className="scroll-mt-16 border-t border-stone-200 bg-white">
-      <div className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+    <section aria-labelledby="plans" className="scroll-mt-16">
+      <div className="mx-auto w-full max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
         <SectionHeading
           id="plans"
           eyebrow="Plans"
@@ -48,34 +48,34 @@ export function Plans() {
           lede="The free plan is built to be useful on its own. Paid adds unlimited practice, a predicted grade and the tutor."
         />
 
-        <Reveal delay={0.1} className="mt-14 lg:mt-20">
-          <div className="hidden overflow-hidden rounded-2xl border border-stone-200 sm:block">
+        <Reveal delay={0.1} className="mt-16 lg:mt-24">
+          <div className="hidden overflow-hidden rounded-2xl border border-white/10 sm:block">
             <table className="w-full table-fixed border-collapse text-left">
               <caption className="sr-only">What the free and paid plans include</caption>
               <thead>
-                <tr className="border-b border-stone-200 align-bottom">
+                <tr className="border-b border-white/10 align-bottom">
                   <th scope="col" className="w-[38%] p-5 sm:p-6">
                     <span className="sr-only">Feature</span>
                   </th>
                   <th scope="col" className="p-5 sm:p-6">
-                    <p className="font-display text-3xl font-normal text-slate-900">Free</p>
-                    <p className="mt-1 text-sm font-normal whitespace-nowrap text-slate-500">Open to everyone now</p>
+                    <p className="font-display-tight text-5xl font-bold text-bone">Free</p>
+                    <p className="mt-2 font-marks text-[10px] font-normal tracking-[0.14em] whitespace-nowrap text-bone-dim uppercase marks-narrow">Open to everyone now</p>
                   </th>
-                  <th scope="col" className="bg-stone-50 p-5 sm:p-6">
-                    <p className="font-display text-3xl font-normal text-slate-900">Paid</p>
-                    <p className="mt-1 text-sm font-normal whitespace-nowrap text-slate-500">Coming after the pilot</p>
+                  <th scope="col" className="bg-ink-850 p-5 sm:p-6">
+                    <p className="font-display-tight text-5xl font-bold text-bone">Paid</p>
+                    <p className="mt-2 font-marks text-[10px] font-normal tracking-[0.14em] whitespace-nowrap text-marker uppercase marks-narrow">Coming after the pilot</p>
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-stone-200">
+              <tbody className="divide-y divide-white/10">
                 {FEATURES.map((feature) => (
                   <tr key={feature.name} className="align-top">
                     <th scope="row" className="p-5 font-normal sm:p-6">
-                      <p className="font-medium text-slate-900">{feature.name}</p>
-                      <p className="mt-1 text-sm text-slate-500">{feature.detail}</p>
+                      <p className="font-medium text-bone">{feature.name}</p>
+                      <p className="mt-1 text-sm text-bone-dim">{feature.detail}</p>
                     </th>
-                    <td className="p-5 text-slate-700 sm:p-6">{feature.free}</td>
-                    <td className="bg-stone-50 p-5 text-slate-900 sm:p-6">{feature.paid}</td>
+                    <td className="p-5 text-bone-muted sm:p-6">{feature.free}</td>
+                    <td className="bg-ink-850 p-5 text-bone sm:p-6">{feature.paid}</td>
                   </tr>
                 ))}
               </tbody>
@@ -87,15 +87,17 @@ export function Plans() {
             {PLANS.map((plan) => (
               <div
                 key={plan.key}
-                className={plan.key === "paid" ? "rounded-2xl border border-stone-200 bg-stone-50 p-5" : "rounded-2xl border border-stone-200 p-5"}
+                className={plan.key === "paid" ? "rounded-2xl border border-white/10 bg-ink-850 p-5" : "rounded-2xl border border-white/10 p-5"}
               >
-                <h3 className="font-display text-3xl text-slate-900">{plan.name}</h3>
-                <p className="mt-1 text-sm text-slate-500">{plan.status}</p>
-                <dl className="mt-5 divide-y divide-stone-200 border-t border-stone-200">
+                <h3 className="font-display-tight text-5xl font-bold text-bone">{plan.name}</h3>
+                <p className={plan.key === "paid" ? "mt-2 font-marks text-[10px] tracking-[0.14em] text-marker uppercase marks-narrow" : "mt-2 font-marks text-[10px] tracking-[0.14em] text-bone-dim uppercase marks-narrow"}>
+                  {plan.status}
+                </p>
+                <dl className="mt-5 divide-y divide-white/10 border-t border-white/10">
                   {FEATURES.map((feature) => (
                     <div key={feature.name} className="py-3">
-                      <dt className="text-sm text-slate-500">{feature.name}</dt>
-                      <dd className="mt-0.5 text-slate-900">{feature[plan.key]}</dd>
+                      <dt className="text-sm text-bone-dim">{feature.name}</dt>
+                      <dd className="mt-0.5 text-bone">{feature[plan.key]}</dd>
                     </div>
                   ))}
                 </dl>
@@ -105,11 +107,11 @@ export function Plans() {
         </Reveal>
 
         <Reveal delay={0.15} className="mt-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-          <p className="max-w-md text-sm text-slate-500">
+          <p className="max-w-md text-sm text-bone-dim">
             Everything is free while we run the pilot. Paid features are switched on per student for now, with no
             payment taken.
           </p>
-          <Link href="/signup" className={buttonStyles({ className: "h-12 bg-slate-900 px-7 hover:bg-slate-800" })}>
+          <Link href="/signup" className={ctaStyles("solid")}>
             Create a free account
           </Link>
         </Reveal>
