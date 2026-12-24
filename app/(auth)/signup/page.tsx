@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 import { SignupForm } from "./signup-form";
 
@@ -12,18 +11,23 @@ export const metadata: Metadata = {
 export default function SignupPage() {
   return (
     <>
-      <Card>
-        <CardHeader>
-          <CardTitle>Create your account</CardTitle>
-          <CardDescription>Practise O Level Maths and Physics with instant marking.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <SignupForm />
-        </CardContent>
-      </Card>
-      <p className="mt-6 text-center text-sm text-slate-600">
+      <p className="flex items-center gap-3 font-marks text-[11px] tracking-[0.18em] text-bone-dim uppercase marks-narrow">
+        <span aria-hidden="true" className="h-px w-8 bg-marker" />
+        Create an account
+      </p>
+      <h1 className="mt-5 font-display-tight text-6xl leading-[0.9] font-bold">Start practising.</h1>
+      <p className="mt-4 text-bone-muted">A free account for O Level Maths and Physics, marked instantly.</p>
+
+      <div className="mt-10">
+        <SignupForm />
+      </div>
+
+      <p className="mt-10 border-t border-white/10 pt-6 text-sm text-bone-muted">
         Already have an account?{" "}
-        <Link href="/login" className="font-medium text-brand-700 underline-offset-4 hover:underline">
+        <Link
+          href="/login"
+          className="font-medium text-bone underline decoration-marker decoration-2 underline-offset-4 hover:text-white"
+        >
           Log in
         </Link>
       </p>
