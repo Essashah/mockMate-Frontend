@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* ink: styles apply inside a dark surface (data-surface="ink"), e.g. the landing and auth pages. */
+@custom-variant ink (&:where([data-surface="ink"], [data-surface="ink"] *));
+
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-bricolage, ui-sans-serif), ui-sans-serif, system-ui, sans-serif;
