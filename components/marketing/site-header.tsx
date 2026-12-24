@@ -6,17 +6,21 @@ import { useState } from "react";
 
 import { Logo } from "@/components/logo";
 import { ctaStyles } from "@/components/marketing/cta";
+import { useActiveSection } from "@/components/marketing/use-active-section";
 import { cx } from "@/lib/cx";
 
 const NAV = [
-  { href: "#how-it-works", label: "How it works" },
-  { href: "#marking", label: "Marking" },
-  { href: "#plans", label: "Plans" },
-];
+  { id: "how-it-works", label: "How it works" },
+  { id: "marking", label: "Marking" },
+  { id: "plans", label: "Plans" },
+] as const;
+
+const SECTION_IDS = NAV.map((item) => item.id);
 
 export function SiteHeader() {
   const { scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);
+  const active = useActiveSection(SECTION_IDS);
 
   useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 24));
 
@@ -35,13 +39,30 @@ export function SiteHeader() {
 
         <nav aria-label="Sections" className="hidden md:block">
           <ul className="flex items-center gap-8 text-sm text-bone-muted">
-            {NAV.map((item) => (
-              <li key={item.href}>
-                <a href={item.href} className="transition-colors hover:text-bone">
-                  {item.label}
-                </a>
-              </li>
-            ))}
+            {NAV.map((item) => {
+              const current = active === item.id;
+              return (
+                <li key={item.id}>
+                  <a
+                    href={`#${item.id}`}
+                    aria-current={current ? "location" : undefined}
+                    className={cx(
+                      "relative py-1 transition-colors hover:text-bone",
+                      current && "text-bone",
+                    )}
+                  >
+                    {item.label}
+                    <span
+                      aria-hidden="true"
+                      className={cx(
+                        "absolute inset-x-0 -bottom-0.5 h-[2px] origin-left rounded-full bg-marker transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                        current ? "scale-x-100" : "scale-x-0",
+                      )}
+                    />
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </nav>
 
