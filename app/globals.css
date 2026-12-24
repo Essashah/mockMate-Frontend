@@ -39,6 +39,15 @@
   body {
     @apply bg-slate-50 font-sans text-slate-900;
   }
+
+  /* Dark pages keep the overscroll area dark too. */
+  html:has([data-surface="ink"]) {
+    color-scheme: dark;
+  }
+
+  html:has([data-surface="ink"]) body {
+    @apply bg-ink-950;
+  }
 }
 
 /* Hero entrance: plain CSS so the headline paints before any JavaScript loads. */
