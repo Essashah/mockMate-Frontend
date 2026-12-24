@@ -34,7 +34,7 @@ export function Steps() {
             >
               <span
                 aria-hidden="true"
-                className="font-display-tight text-8xl leading-none font-bold text-transparent tabular-nums transition-colors duration-500 [-webkit-text-stroke:1.5px_rgba(236,232,225,0.28)] group-hover:[-webkit-text-stroke-color:var(--color-marker)]"
+                className="font-display-tight text-8xl leading-none font-bold text-white/[0.13] tabular-nums transition-colors duration-500 group-hover:text-marker"
               >
                 {String(index + 1).padStart(2, "0")}
               </span>
