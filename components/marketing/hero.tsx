@@ -41,9 +41,12 @@ export function Hero() {
             the exam.
           </h1>
 
-          <p className="mt-9 max-w-md animate-rise text-lg leading-relaxed text-bone-muted" style={delay(180)}>
-            Sit exam-style papers against the clock, get them marked the moment you submit, and see exactly where
-            every mark was lost.
+          <p
+            className="mt-9 max-w-md animate-rise font-prose text-xl leading-[1.55] text-bone-muted sm:text-[1.35rem]"
+            style={delay(180)}
+          >
+            Sit exam-style papers against the clock, get them marked{" "}
+            <em className="text-bone">the moment you submit</em>, and see exactly where every mark was lost.
           </p>
 
           <div className="mt-10 flex animate-rise flex-col gap-3 sm:flex-row" style={delay(270)}>
