@@ -22,7 +22,7 @@ export function Comparison() {
         />
 
         <div className="mt-14 lg:mt-20">
-          <div className="hidden grid-cols-2 gap-10 border-b border-white/10 pb-4 font-mono text-xs tracking-[0.14em] text-slate-400 uppercase sm:grid">
+          <div className="hidden grid-cols-2 gap-10 border-b border-white/10 pb-4 font-marks text-xs tracking-[0.14em] text-slate-400 uppercase sm:grid">
             <p>The usual way</p>
             <p>With MockMate</p>
           </div>

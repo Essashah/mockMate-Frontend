@@ -40,16 +40,16 @@ export function ResultPreview() {
       >
         <figcaption className="flex items-baseline justify-between gap-4 border-b border-dashed border-stone-200 pb-4">
           <div>
-            <p className="font-mono text-[11px] tracking-[0.14em] text-slate-500 uppercase">Sample result</p>
+            <p className="font-marks text-[11px] tracking-[0.14em] text-slate-500 uppercase">Sample result</p>
             <p className="mt-1 font-medium text-slate-900">Mathematics 4024 · Mock paper</p>
           </div>
-          <p className="hidden font-mono text-xs text-slate-500 sm:block">Marked on submit</p>
+          <p className="hidden font-marks text-xs text-slate-500 sm:block">Marked on submit</p>
         </figcaption>
 
         <div className="flex items-end justify-between gap-6 py-6">
           <div>
             <p className="text-sm text-slate-500">Score</p>
-            <p className="mt-1 font-mono text-5xl font-medium tracking-tight text-slate-900 tabular-nums">
+            <p className="mt-1 font-marks text-5xl font-medium tracking-tight text-slate-900 tabular-nums">
               <CountUp value={74} delay={START} />
               <span className="text-2xl text-slate-400">/100</span>
             </p>
@@ -74,10 +74,10 @@ export function ResultPreview() {
               <li key={row.number} className="text-sm">
                 <div className="flex items-baseline justify-between gap-3">
                   <p className="text-slate-700">
-                    <span className="mr-2 font-mono text-xs text-slate-400">Q{row.number}</span>
+                    <span className="mr-2 font-marks text-xs text-slate-400">Q{row.number}</span>
                     {row.topic}
                   </p>
-                  <p className="font-mono text-xs text-slate-900 tabular-nums">
+                  <p className="font-marks text-xs text-slate-900 tabular-nums">
                     {row.scored}/{row.available}
                   </p>
                 </div>

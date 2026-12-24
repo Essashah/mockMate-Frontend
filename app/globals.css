@@ -2,8 +2,10 @@
 
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-instrument-serif), ui-serif, Georgia, serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-bricolage, ui-sans-serif), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-hanken, var(--font-inter)), ui-sans-serif, system-ui, sans-serif;
+  --font-marks: var(--font-martian, ui-monospace), ui-monospace, SFMono-Regular, monospace;
+  --font-pen: var(--font-kalam, cursive), cursive;
 }
 
 @theme {

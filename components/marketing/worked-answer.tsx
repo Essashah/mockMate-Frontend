@@ -54,12 +54,12 @@ export function WorkedAnswer() {
         <Reveal delay={0.15} className="lg:pt-6">
           <div className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-7">
             <div className="flex items-baseline justify-between gap-4">
-              <p className="font-mono text-[11px] tracking-[0.14em] text-slate-500 uppercase">Question 5 · 4 marks</p>
-              <p className="font-mono text-sm text-slate-900 tabular-nums">2/4</p>
+              <p className="font-marks text-[11px] tracking-[0.14em] text-slate-500 uppercase">Question 5 · 4 marks</p>
+              <p className="font-marks text-sm text-slate-900 tabular-nums">2/4</p>
             </div>
             <p className="mt-3 text-slate-800">
               Solve the simultaneous equations
-              <span className="mt-2 block font-mono text-[15px] text-slate-900">
+              <span className="mt-2 block font-marks text-[15px] text-slate-900">
                 3x + 2y = 12
                 <br />x − y = −1
               </span>
@@ -71,10 +71,10 @@ export function WorkedAnswer() {
                   key={step.working}
                   className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 border-b border-dashed border-stone-200 py-4"
                 >
-                  <p className="font-mono text-[15px] text-slate-900">{step.working}</p>
+                  <p className="font-marks text-[15px] text-slate-900">{step.working}</p>
                   <p
                     className={cx(
-                      "row-span-2 self-start rounded-md border px-2 py-0.5 font-mono text-xs",
+                      "row-span-2 self-start rounded-md border px-2 py-0.5 font-marks text-xs",
                       step.awarded
                         ? "border-brand-600/30 bg-brand-50 text-brand-800"
                         : "border-stone-200 text-slate-400 line-through",

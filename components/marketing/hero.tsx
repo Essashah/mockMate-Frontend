@@ -19,7 +19,7 @@ export function Hero() {
 
       <div className="relative mx-auto grid w-full max-w-6xl gap-14 px-5 pt-14 pb-20 sm:px-8 sm:pt-20 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-16 lg:pt-24 lg:pb-28">
         <div>
-          <p className="animate-rise font-mono text-xs tracking-[0.16em] text-slate-500 uppercase">
+          <p className="animate-rise font-marks text-xs tracking-[0.16em] text-slate-500 uppercase">
             Cambridge O Level · Maths 4024 · Physics 5054
           </p>
 

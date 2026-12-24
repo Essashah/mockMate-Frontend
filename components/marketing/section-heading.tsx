@@ -16,7 +16,7 @@ export function SectionHeading({ id, eyebrow, title, lede, tone = "light", class
   const dark = tone === "dark";
   return (
     <Reveal className={cx("max-w-2xl", className)}>
-      <p className={cx("font-mono text-xs tracking-[0.16em] uppercase", dark ? "text-slate-400" : "text-slate-500")}>
+      <p className={cx("font-marks text-xs tracking-[0.16em] uppercase", dark ? "text-slate-400" : "text-slate-500")}>
         {eyebrow}
       </p>
       <h2
