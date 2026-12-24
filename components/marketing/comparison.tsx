@@ -29,8 +29,14 @@ export function Comparison() {
           <RevealGroup className="divide-y divide-white/10">
             {ROWS.map((row) => (
               <RevealItem key={row.usual} className="grid gap-2 py-6 sm:grid-cols-2 sm:gap-10">
-                <p className="text-slate-500 line-through decoration-slate-600">{row.usual}</p>
-                <p className="text-lg text-white">{row.mockmate}</p>
+                <p className="text-slate-500 line-through decoration-slate-600">
+                  <span className="sr-only">The usual way: </span>
+                  {row.usual}
+                </p>
+                <p className="text-lg text-white">
+                  <span className="sr-only">With MockMate: </span>
+                  {row.mockmate}
+                </p>
               </RevealItem>
             ))}
           </RevealGroup>
