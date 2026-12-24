@@ -22,14 +22,14 @@ export function Comparison() {
         />
 
         <div className="mt-14 lg:mt-20">
-          <div className="hidden grid-cols-2 gap-10 border-b border-white/10 pb-4 font-mono text-xs tracking-[0.14em] text-slate-500 uppercase sm:grid">
+          <div className="hidden grid-cols-2 gap-10 border-b border-white/10 pb-4 font-mono text-xs tracking-[0.14em] text-slate-400 uppercase sm:grid">
             <p>The usual way</p>
             <p>With MockMate</p>
           </div>
           <RevealGroup className="divide-y divide-white/10">
             {ROWS.map((row) => (
               <RevealItem key={row.usual} className="grid gap-2 py-6 sm:grid-cols-2 sm:gap-10">
-                <p className="text-slate-500 line-through decoration-slate-600">
+                <p className="text-slate-400 line-through decoration-slate-500">
                   <span className="sr-only">The usual way: </span>
                   {row.usual}
                 </p>

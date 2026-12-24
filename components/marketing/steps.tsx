@@ -33,7 +33,7 @@ export function Steps() {
         <RevealGroup className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-stone-200 bg-stone-200 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
           {STEPS.map((step, index) => (
             <RevealItem key={step.title} className="flex flex-col bg-white p-6 sm:p-8">
-              <span className="font-display text-6xl leading-none text-stone-300 tabular-nums">
+              <span aria-hidden="true" className="font-display text-6xl leading-none text-stone-300 tabular-nums">
                 {String(index + 1).padStart(2, "0")}
               </span>
               <h3 className="mt-10 text-lg font-semibold text-slate-900">{step.title}</h3>
