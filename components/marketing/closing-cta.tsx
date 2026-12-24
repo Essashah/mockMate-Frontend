@@ -1,27 +1,36 @@
 import Link from "next/link";
 
+import { ctaStyles } from "@/components/marketing/cta";
 import { Reveal } from "@/components/marketing/motion";
-import { buttonStyles } from "@/components/ui/button";
+import { PenUnderline } from "@/components/marketing/pen";
 
 export function ClosingCta() {
   return (
-    <section aria-labelledby="start" className="border-t border-stone-200">
-      <div className="mx-auto w-full max-w-6xl px-5 py-24 text-center sm:px-8 sm:py-32">
+    <section aria-labelledby="start" className="relative overflow-hidden border-t border-white/[0.07]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgba(236,232,225,0.04)_1px,transparent_1px)] bg-[size:100%_44px] [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_70%)]"
+      />
+      <div className="relative mx-auto w-full max-w-7xl px-5 py-28 text-center sm:px-8 sm:py-40">
         <Reveal>
           <h2
             id="start"
-            className="mx-auto max-w-3xl font-display text-balance text-5xl leading-[0.98] tracking-tight text-slate-900 sm:text-6xl lg:text-7xl"
+            className="mx-auto max-w-5xl font-display-tight text-6xl leading-[0.88] font-bold text-balance text-bone sm:text-8xl lg:text-[8.5rem]"
           >
-            Your next paper is ready <em className="text-brand-700">when you are.</em>
+            Your next paper is ready{" "}
+            <span className="relative inline-block text-marker">
+              when you are.
+              <PenUnderline delay={0.6} className="absolute -bottom-[0.08em] left-0 h-[0.12em] w-full" />
+            </span>
           </h2>
-          <p className="mx-auto mt-6 max-w-md text-lg text-slate-600">
+          <p className="mx-auto mt-8 max-w-md text-lg text-bone-muted">
             Sign up in under a minute and sit your first set of questions tonight.
           </p>
-          <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
-            <Link href="/signup" className={buttonStyles({ className: "h-12 bg-slate-900 px-8 hover:bg-slate-800" })}>
+          <div className="mt-12 flex flex-col justify-center gap-3 sm:flex-row">
+            <Link href="/signup" className={ctaStyles("solid")}>
               Start practising free
             </Link>
-            <Link href="/login" className={buttonStyles({ variant: "secondary", className: "h-12 px-8" })}>
+            <Link href="/login" className={ctaStyles("outline")}>
               I already have an account
             </Link>
           </div>
