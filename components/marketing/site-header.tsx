@@ -28,10 +28,10 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-1 sm:gap-3">
-          <Link href="/login" className={ctaStyles("quiet")}>
+          <Link href="/login" className={ctaStyles("quiet", "sm")}>
             Log in
           </Link>
-          <Link href="/signup" className={ctaStyles("solid", "h-9 px-4 text-sm")}>
+          <Link href="/signup" className={ctaStyles("solid", "sm")}>
             Start free
           </Link>
         </div>
