@@ -1,7 +1,16 @@
 @import "tailwindcss";
 
+/* ink: styles apply inside a dark surface (data-surface="ink"), e.g. the landing and auth pages. */
+@custom-variant ink (&:where([data-surface="ink"], [data-surface="ink"] *));
+
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage, ui-sans-serif), ui-sans-serif, system-ui, sans-serif;
+  /* Bricolage again for UI text: its optical size axis switches to the text cut at small sizes. */
+  --font-body: var(--font-bricolage, var(--font-inter)), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces, ui-serif), ui-serif, Georgia, serif;
+  --font-marks: var(--font-martian, ui-monospace), ui-monospace, SFMono-Regular, monospace;
+  --font-pen: var(--font-kalam, cursive), cursive;
 }
 
 @theme {
@@ -11,6 +20,19 @@
   --color-brand-700: #0f766e;
   --color-brand-800: #115e59;
   --color-brand-900: #134e4a;
+
+  /* Marketing palette: exam-hall black, paper white and the examiner's red pen. */
+  --color-ink-950: #0a0a0a;
+  --color-ink-900: #111111;
+  --color-ink-850: #161616;
+  --color-ink-800: #1e1e1e;
+  --color-ink-700: #2b2b2b;
+  --color-bone: #ece8e1;
+  --color-bone-muted: #a8a39b;
+  --color-bone-dim: #8a857d;
+  --color-paper: #f1ede6;
+  --color-marker: #ff4d2e;
+  --color-marker-soft: #ff7a5f;
 }
 
 @layer base {
@@ -22,4 +44,82 @@
   body {
     @apply bg-slate-50 font-sans text-slate-900;
   }
+
+  /* Dark pages keep the overscroll area dark too. */
+  html:has([data-surface="ink"]) {
+    color-scheme: dark;
+  }
+
+  html:has([data-surface="ink"]) body {
+    @apply bg-ink-950;
+  }
+}
+
+/* Hero entrance: plain CSS so the headline paints before any JavaScript loads. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility animate-rise {
+  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--rise-delay, 0ms);
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* The logo's pen stroke drawing itself in. Paths using it set pathLength="1". */
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@utility animate-draw {
+  stroke-dasharray: 1;
+  animation: draw 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.15s both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* Display type: Bricolage at its condensed width and large optical size. */
+@utility font-display-tight {
+  font-family: var(--font-display);
+  font-stretch: 78%;
+  font-variation-settings: "opsz" 96;
+  letter-spacing: -0.035em;
+}
+
+/* The logo wordmark: Bricolage at a wider cut than headlines, so it stays legible small. */
+@utility font-wordmark {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-stretch: 92%;
+  font-variation-settings: "opsz" 24;
+  letter-spacing: -0.02em;
+}
+
+/* Descriptive paragraphs: Fraunces, light and soft. */
+@utility font-prose {
+  font-family: var(--font-serif);
+  font-weight: 350;
+  font-variation-settings: "SOFT" 100;
+}
+
+/* Martian Mono a touch narrower, so marks sit neatly in columns. */
+@utility marks-narrow {
+  font-stretch: 87.5%;
 }

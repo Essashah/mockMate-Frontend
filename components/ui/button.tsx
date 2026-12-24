@@ -7,13 +7,15 @@ type Size = "sm" | "md";
 
 const base =
   "inline-flex items-center justify-center gap-2 rounded-lg font-medium whitespace-nowrap transition-colors " +
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 " +
-  "disabled:cursor-not-allowed disabled:opacity-60";
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 ink:focus-visible:outline-marker " +
+  "disabled:cursor-not-allowed disabled:opacity-60 ink:rounded-full";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-brand-700 text-white hover:bg-brand-800",
-  secondary: "border border-slate-300 bg-white text-slate-900 hover:bg-slate-50",
-  ghost: "text-slate-700 hover:bg-slate-100 hover:text-slate-900",
+  primary: "bg-brand-700 text-white hover:bg-brand-800 ink:bg-bone ink:text-ink-950 ink:hover:bg-white",
+  secondary:
+    "border border-slate-300 bg-white text-slate-900 hover:bg-slate-50 " +
+    "ink:border-white/15 ink:bg-transparent ink:text-bone ink:hover:border-white/35 ink:hover:bg-white/5",
+  ghost: "text-slate-700 hover:bg-slate-100 hover:text-slate-900 ink:text-bone-muted ink:hover:bg-white/5 ink:hover:text-bone",
   danger: "bg-red-700 text-white hover:bg-red-800",
 };
 

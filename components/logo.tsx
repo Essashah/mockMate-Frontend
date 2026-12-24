@@ -5,23 +5,45 @@ import { cx } from "@/lib/cx";
 type LogoProps = {
   href?: string;
   className?: string;
+  /** "light" for dark backgrounds such as the marketing pages. */
+  tone?: "dark" | "light";
+  /** Draw the mark in like a pen stroke when the page loads. */
+  animated?: boolean;
 };
 
-export function Logo({ href = "/", className }: LogoProps) {
+/**
+ * The MockMate mark: an M whose last stroke rises into an examiner's tick.
+ * Drawn as one stroke so it can be animated like a pen.
+ */
+export function LogoMark({ className, animated = false }: { className?: string; animated?: boolean }) {
+  return (
+    <svg
+      viewBox="0 0 32 32"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={4}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={cx("text-marker", className)}
+    >
+      <path d="M5 27V7l11 13L29 3" pathLength={1} className={animated ? "animate-draw" : undefined} />
+    </svg>
+  );
+}
+
+export function Logo({ href = "/", className, tone = "dark", animated = false }: LogoProps) {
   return (
     <Link
       href={href}
       className={cx(
-        "inline-flex items-center gap-2 rounded-md text-lg font-semibold tracking-tight text-slate-900",
-        "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600",
+        "inline-flex items-center gap-2 rounded-md font-wordmark text-xl leading-none",
+        "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-marker",
+        tone === "light" ? "text-bone" : "text-slate-900",
         className,
       )}
     >
-      <span className="grid size-7 place-items-center rounded-md bg-brand-700 text-white" aria-hidden="true">
-        <svg viewBox="0 0 16 16" className="size-4" fill="none">
-          <path d="M3.5 8.5 6.5 11.5 12.5 4.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </span>
+      <LogoMark animated={animated} className="size-6" />
       MockMate
     </Link>
   );

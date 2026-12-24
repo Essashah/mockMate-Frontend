@@ -97,7 +97,7 @@ function MagicLinkForm({
     <form action={formAction} className="space-y-4">
       {state?.error && <FormMessage tone="error">{state.error}</FormMessage>}
       {state?.message && <FormMessage tone="success">{state.message}</FormMessage>}
-      <p className="text-sm text-slate-600">
+      <p className="text-sm text-slate-600 ink:text-bone-muted">
         We&apos;ll email you a link that logs you in without a password.
       </p>
       <input type="hidden" name="next" value={next} />
@@ -124,10 +124,13 @@ function MagicLinkForm({
 
 function Divider() {
   return (
-    <div className="flex items-center gap-3 text-xs uppercase tracking-wide text-slate-400" aria-hidden="true">
-      <span className="h-px flex-1 bg-slate-200" />
+    <div
+      className="flex items-center gap-3 text-xs tracking-wide text-slate-400 uppercase ink:font-marks ink:text-bone-dim"
+      aria-hidden="true"
+    >
+      <span className="h-px flex-1 bg-slate-200 ink:bg-white/10" />
       or
-      <span className="h-px flex-1 bg-slate-200" />
+      <span className="h-px flex-1 bg-slate-200 ink:bg-white/10" />
     </div>
   );
 }
