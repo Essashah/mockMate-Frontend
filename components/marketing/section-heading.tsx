@@ -8,28 +8,37 @@ type SectionHeadingProps = {
   eyebrow: string;
   title: ReactNode;
   lede?: ReactNode;
-  tone?: "light" | "dark";
+  /** "paper" for the light sections that sit on the off-white background. */
+  tone?: "ink" | "paper";
   className?: string;
 };
 
-export function SectionHeading({ id, eyebrow, title, lede, tone = "light", className }: SectionHeadingProps) {
-  const dark = tone === "dark";
+export function SectionHeading({ id, eyebrow, title, lede, tone = "ink", className }: SectionHeadingProps) {
+  const paper = tone === "paper";
   return (
-    <Reveal className={cx("max-w-2xl", className)}>
-      <p className={cx("font-marks text-xs tracking-[0.16em] uppercase", dark ? "text-slate-400" : "text-slate-500")}>
+    <Reveal className={cx("max-w-3xl", className)}>
+      <p
+        className={cx(
+          "flex items-center gap-3 font-marks text-[11px] tracking-[0.18em] uppercase marks-narrow",
+          paper ? "text-ink-700" : "text-bone-dim",
+        )}
+      >
+        <span aria-hidden="true" className="h-px w-8 bg-marker" />
         {eyebrow}
       </p>
       <h2
         id={id}
         className={cx(
-          "mt-4 font-display text-4xl text-balance leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl",
-          dark ? "text-white" : "text-slate-900",
+          "mt-6 font-display-tight text-5xl leading-[0.9] font-bold text-balance sm:text-6xl lg:text-7xl",
+          paper ? "text-ink-950" : "text-bone",
         )}
       >
         {title}
       </h2>
       {lede && (
-        <p className={cx("mt-5 text-lg leading-relaxed", dark ? "text-slate-300" : "text-slate-600")}>{lede}</p>
+        <p className={cx("mt-6 max-w-xl text-lg leading-relaxed", paper ? "text-ink-700" : "text-bone-muted")}>
+          {lede}
+        </p>
       )}
     </Reveal>
   );
