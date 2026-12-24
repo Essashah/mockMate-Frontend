@@ -23,8 +23,8 @@ export function ClosingCta() {
               <PenUnderline delay={0.6} className="absolute -bottom-[0.08em] left-0 h-[0.12em] w-full" />
             </span>
           </h2>
-          <p className="mx-auto mt-8 max-w-md text-lg text-bone-muted">
-            Sign up in under a minute and sit your first set of questions tonight.
+          <p className="mx-auto mt-8 max-w-md font-prose text-xl text-bone-muted sm:text-[1.35rem]">
+            Sign up in under a minute and sit your first set of questions <em className="text-bone">tonight</em>.
           </p>
           <div className="mt-12 flex flex-col justify-center gap-3 sm:flex-row">
             <Link href="/signup" className={ctaStyles("solid")}>

@@ -23,7 +23,7 @@ export async function SiteFooter() {
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-5 py-12 sm:px-8 md:flex-row md:items-center md:justify-between">
         <div>
           <Logo tone="light" />
-          <p className="mt-3 max-w-xs text-sm text-bone-dim">
+          <p className="mt-3 max-w-xs font-prose text-base text-bone-dim">
             Exam-style practice for Cambridge O Level Maths and Physics.
           </p>
         </div>
