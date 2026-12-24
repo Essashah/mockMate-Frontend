@@ -32,6 +32,11 @@ const FEATURES = [
   },
 ];
 
+const PLANS = [
+  { key: "free", name: "Free", status: "Open to everyone now" },
+  { key: "paid", name: "Paid", status: "Coming after the pilot" },
+] as const;
+
 export function Plans() {
   return (
     <section aria-labelledby="plans" className="scroll-mt-16 border-t border-stone-200 bg-white">
@@ -44,8 +49,8 @@ export function Plans() {
         />
 
         <Reveal delay={0.1} className="mt-14 lg:mt-20">
-          <div className="overflow-x-auto rounded-2xl border border-stone-200">
-            <table className="w-full min-w-[36rem] border-collapse text-left">
+          <div className="hidden overflow-hidden rounded-2xl border border-stone-200 sm:block">
+            <table className="w-full table-fixed border-collapse text-left">
               <caption className="sr-only">What the free and paid plans include</caption>
               <thead>
                 <tr className="border-b border-stone-200 align-bottom">
@@ -75,6 +80,27 @@ export function Plans() {
                 ))}
               </tbody>
             </table>
+          </div>
+
+          {/* Phones: one card per plan, so neither column hides behind a sideways scroll. */}
+          <div className="grid gap-4 sm:hidden">
+            {PLANS.map((plan) => (
+              <div
+                key={plan.key}
+                className={plan.key === "paid" ? "rounded-2xl border border-stone-200 bg-stone-50 p-5" : "rounded-2xl border border-stone-200 p-5"}
+              >
+                <h3 className="font-display text-3xl text-slate-900">{plan.name}</h3>
+                <p className="mt-1 text-sm text-slate-500">{plan.status}</p>
+                <dl className="mt-5 divide-y divide-stone-200 border-t border-stone-200">
+                  {FEATURES.map((feature) => (
+                    <div key={feature.name} className="py-3">
+                      <dt className="text-sm text-slate-500">{feature.name}</dt>
+                      <dd className="mt-0.5 text-slate-900">{feature[plan.key]}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            ))}
           </div>
         </Reveal>
 
