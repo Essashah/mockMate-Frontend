@@ -80,8 +80,8 @@ export function Plans() {
 
         <Reveal delay={0.15} className="mt-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
           <p className="max-w-md text-sm text-slate-500">
-            Everything is free while we run the pilot with our partner school. You will hear from us before anything
-            changes.
+            Everything is free while we run the pilot. Paid features are switched on per student for now, with no
+            payment taken.
           </p>
           <Link href="/signup" className={buttonStyles({ className: "h-12 bg-slate-900 px-7 hover:bg-slate-800" })}>
             Create a free account
