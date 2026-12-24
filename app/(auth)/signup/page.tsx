@@ -16,7 +16,9 @@ export default function SignupPage() {
         Create an account
       </p>
       <h1 className="mt-5 font-display-tight text-6xl leading-[0.9] font-bold">Start practising.</h1>
-      <p className="mt-4 text-bone-muted">A free account for O Level Maths and Physics, marked instantly.</p>
+      <p className="mt-4 font-prose text-xl text-bone-muted">
+        A free account for O Level Maths and Physics, <em className="text-bone">marked instantly</em>.
+      </p>
 
       <div className="mt-10">
         <SignupForm />

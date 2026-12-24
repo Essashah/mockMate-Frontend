@@ -62,7 +62,7 @@ export function AuthAside() {
         </div>
       </div>
 
-      <p className="relative max-w-sm text-sm text-ink-700">
+      <p className="relative max-w-sm font-prose text-lg text-ink-700">
         Marked the moment you submit, with a worked answer for every question. Free during the pilot.
       </p>
     </aside>

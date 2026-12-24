@@ -38,7 +38,7 @@ export default function LoginPage({ searchParams }: PageProps<"/login">) {
         Log in
       </p>
       <h1 className="mt-5 font-display-tight text-6xl leading-[0.9] font-bold">Welcome back.</h1>
-      <p className="mt-4 text-bone-muted">Pick up where you left off.</p>
+      <p className="mt-4 font-prose text-xl text-bone-muted">Pick up where you left off.</p>
 
       <div className="mt-10">
         {/* searchParams is request data, so the form streams in after the static heading. */}
