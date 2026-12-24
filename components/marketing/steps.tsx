@@ -22,22 +22,24 @@ const STEPS = [
 
 export function Steps() {
   return (
-    <section aria-labelledby="how-it-works" className="scroll-mt-16 border-t border-stone-200 bg-white">
-      <div className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
-        <SectionHeading
-          id="how-it-works"
-          eyebrow="How it works"
-          title="Four steps. One honest picture of where you stand."
-        />
+    <section aria-labelledby="how-it-works" className="scroll-mt-16 border-t border-white/[0.07]">
+      <div className="mx-auto w-full max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
+        <SectionHeading id="how-it-works" eyebrow="How it works" title="Four steps. One honest picture of where you stand." />
 
-        <RevealGroup className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-stone-200 bg-stone-200 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
+        <RevealGroup className="mt-16 grid border-t border-white/10 sm:grid-cols-2 lg:mt-24 lg:grid-cols-4">
           {STEPS.map((step, index) => (
-            <RevealItem key={step.title} className="flex flex-col bg-white p-6 sm:p-8">
-              <span aria-hidden="true" className="font-display text-6xl leading-none text-stone-300 tabular-nums">
+            <RevealItem
+              key={step.title}
+              className="group flex flex-col border-b border-white/10 py-8 sm:px-6 sm:odd:border-r lg:border-r lg:last:border-r-0 lg:first:pl-0"
+            >
+              <span
+                aria-hidden="true"
+                className="font-display-tight text-8xl leading-none font-bold text-transparent tabular-nums transition-colors duration-500 [-webkit-text-stroke:1.5px_var(--color-ink-700)] group-hover:[-webkit-text-stroke-color:var(--color-marker)]"
+              >
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <h3 className="mt-10 text-lg font-semibold text-slate-900">{step.title}</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-slate-600">{step.body}</p>
+              <h3 className="mt-12 text-xl font-semibold text-bone">{step.title}</h3>
+              <p className="mt-3 text-[15px] leading-relaxed text-bone-muted">{step.body}</p>
             </RevealItem>
           ))}
         </RevealGroup>
