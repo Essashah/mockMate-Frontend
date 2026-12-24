@@ -18,7 +18,12 @@ export function Comparison() {
           tone="paper"
           eyebrow="Why MockMate"
           title="Practice that answers back."
-          lede="Academies and past-paper sites give you questions. MockMate tells you how you did on them, and what to do next."
+          lede={
+            <>
+              Academies and past-paper sites give you questions. MockMate tells you{" "}
+              <em className="text-ink-950">how you did on them</em>, and what to do next.
+            </>
+          }
         />
 
         <div className="mt-16 lg:mt-24">

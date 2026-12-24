@@ -36,7 +36,12 @@ export function WorkedAnswer() {
                 Every mark, <span className="text-marker">accounted&nbsp;for.</span>
               </>
             }
-            lede="A score on its own does not tell you what to fix. Each question comes back with three things."
+            lede={
+              <>
+                A score on its own does not tell you <em className="text-bone">what to fix</em>. Each question comes
+                back with three things.
+              </>
+            }
           />
 
           <Reveal delay={0.1}>
@@ -47,7 +52,7 @@ export function WorkedAnswer() {
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <dt className="font-medium text-bone">{point.term}</dt>
-                  <dd className="text-bone-muted">{point.detail}</dd>
+                  <dd className="font-prose text-[17px] leading-relaxed text-bone-muted">{point.detail}</dd>
                 </div>
               ))}
             </dl>

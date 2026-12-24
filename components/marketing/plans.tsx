@@ -45,7 +45,12 @@ export function Plans() {
           id="plans"
           eyebrow="Plans"
           title="Start free. Stay free if it is enough."
-          lede="The free plan is built to be useful on its own. Paid adds unlimited practice, a predicted grade and the tutor."
+          lede={
+            <>
+              The free plan is built to be <em className="text-bone">useful on its own</em>. Paid adds unlimited
+              practice, a predicted grade and the tutor.
+            </>
+          }
         />
 
         <Reveal delay={0.1} className="mt-16 lg:mt-24">
@@ -107,7 +112,7 @@ export function Plans() {
         </Reveal>
 
         <Reveal delay={0.15} className="mt-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-          <p className="max-w-md text-sm text-bone-dim">
+          <p className="max-w-md font-prose text-base text-bone-dim">
             Everything is free while we run the pilot. Paid features are switched on per student for now, with no
             payment taken.
           </p>
