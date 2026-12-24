@@ -30,7 +30,7 @@ export function TextField({ label, error, hint, className, ...inputProps }: Text
         {...inputProps}
       />
       {showHint && (
-        <p id={hintId} className="mt-1.5 text-sm text-slate-500">
+        <p id={hintId} className="mt-1.5 text-sm text-slate-500 ink:text-bone-dim">
           {hint}
         </p>
       )}

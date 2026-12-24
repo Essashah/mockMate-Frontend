@@ -9,7 +9,7 @@ export function FieldError({ id, message }: FieldErrorProps) {
     return null;
   }
   return (
-    <p id={id} className="text-sm text-red-700">
+    <p id={id} className="text-sm text-red-700 ink:text-marker-soft">
       {message}
     </p>
   );
