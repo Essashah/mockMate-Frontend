@@ -54,16 +54,16 @@ export function Plans() {
               <caption className="sr-only">What the free and paid plans include</caption>
               <thead>
                 <tr className="border-b border-stone-200 align-bottom">
-                  <th scope="col" className="w-2/5 p-5 sm:p-6">
+                  <th scope="col" className="w-[38%] p-5 sm:p-6">
                     <span className="sr-only">Feature</span>
                   </th>
                   <th scope="col" className="p-5 sm:p-6">
                     <p className="font-display text-3xl font-normal text-slate-900">Free</p>
-                    <p className="mt-1 text-sm font-normal text-slate-500">Open to everyone now</p>
+                    <p className="mt-1 text-sm font-normal whitespace-nowrap text-slate-500">Open to everyone now</p>
                   </th>
                   <th scope="col" className="bg-stone-50 p-5 sm:p-6">
                     <p className="font-display text-3xl font-normal text-slate-900">Paid</p>
-                    <p className="mt-1 text-sm font-normal text-slate-500">Coming after the pilot</p>
+                    <p className="mt-1 text-sm font-normal whitespace-nowrap text-slate-500">Coming after the pilot</p>
                   </th>
                 </tr>
               </thead>
