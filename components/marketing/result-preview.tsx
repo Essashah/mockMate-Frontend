@@ -43,7 +43,7 @@ export function ResultPreview() {
             <p className="font-mono text-[11px] tracking-[0.14em] text-slate-500 uppercase">Sample result</p>
             <p className="mt-1 font-medium text-slate-900">Mathematics 4024 · Mock paper</p>
           </div>
-          <p className="font-mono text-xs text-slate-500">Marked on submit</p>
+          <p className="hidden font-mono text-xs text-slate-500 sm:block">Marked on submit</p>
         </figcaption>
 
         <div className="flex items-end justify-between gap-6 py-6">
