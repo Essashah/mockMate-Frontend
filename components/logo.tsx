@@ -20,7 +20,13 @@ export function Logo({ href = "/", className, tone = "dark" }: LogoProps) {
         className,
       )}
     >
-      <span className="grid size-7 place-items-center rounded-md bg-brand-700 text-white" aria-hidden="true">
+      <span
+        className={cx(
+          "grid size-7 place-items-center rounded-md",
+          tone === "light" ? "bg-marker text-ink-950" : "bg-brand-700 text-white",
+        )}
+        aria-hidden="true"
+      >
         <svg viewBox="0 0 16 16" className="size-4" fill="none">
           <path d="M3.5 8.5 6.5 11.5 12.5 4.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
