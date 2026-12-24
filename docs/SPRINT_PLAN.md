@@ -10,7 +10,7 @@ Legend: `[x]` done, `[ ]` to do. Tick items off in the PR that completes them.
 | --- | --- |
 | Sprint 0: Repo, tooling, hosting | In progress (baseline pushed, hosting open) |
 | Sprint 1: Auth and app shell | Done on `sprint-1/auth-shell`, awaiting PR |
-| Sprint 2: Design system and landing page | Not started |
+| Sprint 2: Design system and landing page | In progress (landing page on `sprint-2/landing-page`) |
 | Sprint 3: Teacher review queue | Not started |
 | Sprint 4: Practice | Not started |
 | Sprint 5: AI tutor | Not started |
@@ -146,7 +146,7 @@ A frontend sprint starts when the matching backend endpoints exist in `/openapi.
 - [ ] Design tokens in Tailwind (colours, spacing, type scale), readable contrast, dark text on light by default
 - [ ] Components: select, tabs, badge, alert, modal, spinner, skeleton, empty state, toast
 - [ ] Maths rendering component with KaTeX, loaded only on pages that need it
-- [ ] Landing page: "Know your grade before the exam", how it works in four steps, free vs paid table, call to action
+- [x] Landing page: "Know your grade before the exam", how it works in four steps, free vs paid table, call to action (`sprint-2/landing-page`)
 - [ ] Pricing page (free tier now, paid shown as coming soon)
 - [ ] SEO basics: titles, descriptions, Open Graph image, `robots.txt`, sitemap
 - [ ] Accessibility pass: focus states, labels, keyboard navigation
