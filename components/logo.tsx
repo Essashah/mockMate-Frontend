@@ -36,7 +36,6 @@ export function Logo({ href = "/", className, tone = "dark", animated = false }:
   return (
     <Link
       href={href}
-      aria-label="MockMate home"
       className={cx(
         "inline-flex items-center gap-2 rounded-md font-display-tight text-[1.4rem] leading-none font-bold",
         "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-marker",
@@ -45,7 +44,7 @@ export function Logo({ href = "/", className, tone = "dark", animated = false }:
       )}
     >
       <LogoMark animated={animated} className="size-6" />
-      <span aria-hidden="true">MockMate</span>
+      MockMate
     </Link>
   );
 }
