@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { Logo } from "@/components/logo";
-import { buttonStyles } from "@/components/ui/button";
+import { ctaStyles } from "@/components/marketing/cta";
 
 const NAV = [
   { href: "#how-it-works", label: "How it works" },
@@ -11,15 +11,15 @@ const NAV = [
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-stone-200/70 bg-stone-50/80 backdrop-blur-md">
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
-        <Logo />
+    <header className="sticky top-0 z-40 border-b border-white/[0.07] bg-ink-950/75 backdrop-blur-xl">
+      <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
+        <Logo tone="light" />
 
         <nav aria-label="Sections" className="hidden md:block">
-          <ul className="flex items-center gap-8 text-sm text-slate-600">
+          <ul className="flex items-center gap-9 text-sm text-bone-muted">
             {NAV.map((item) => (
               <li key={item.href}>
-                <a href={item.href} className="transition-colors hover:text-slate-900">
+                <a href={item.href} className="transition-colors hover:text-bone">
                   {item.label}
                 </a>
               </li>
@@ -27,11 +27,11 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-1 sm:gap-2">
-          <Link href="/login" className={buttonStyles({ variant: "ghost", size: "sm" })}>
+        <div className="flex items-center gap-1 sm:gap-3">
+          <Link href="/login" className={ctaStyles("quiet")}>
             Log in
           </Link>
-          <Link href="/signup" className={buttonStyles({ size: "sm", className: "bg-slate-900 hover:bg-slate-800" })}>
+          <Link href="/signup" className={ctaStyles("solid", "h-9 px-4 text-sm")}>
             Start free
           </Link>
         </div>
