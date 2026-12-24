@@ -10,7 +10,7 @@ export function ClosingCta() {
         <Reveal>
           <h2
             id="start"
-            className="mx-auto max-w-3xl font-display text-5xl leading-[0.98] tracking-tight text-slate-900 sm:text-6xl lg:text-7xl"
+            className="mx-auto max-w-3xl font-display text-balance text-5xl leading-[0.98] tracking-tight text-slate-900 sm:text-6xl lg:text-7xl"
           >
             Your next paper is ready <em className="text-brand-700">when you are.</em>
           </h2>

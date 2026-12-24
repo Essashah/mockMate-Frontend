@@ -24,7 +24,7 @@ export function Hero() {
           </p>
 
           <h1
-            className="mt-6 animate-rise font-display text-[3.25rem] leading-[0.95] tracking-tight text-slate-900 sm:text-7xl lg:text-[5.5rem]"
+            className="mt-6 animate-rise font-display text-balance text-[3.25rem] leading-[0.95] tracking-tight text-slate-900 sm:text-7xl lg:text-[5.5rem]"
             style={delay(90)}
           >
             Know your grade <em className="text-brand-700">before</em> the exam.

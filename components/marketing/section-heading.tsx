@@ -22,7 +22,7 @@ export function SectionHeading({ id, eyebrow, title, lede, tone = "light", class
       <h2
         id={id}
         className={cx(
-          "mt-4 font-display text-4xl leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl",
+          "mt-4 font-display text-4xl text-balance leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl",
           dark ? "text-white" : "text-slate-900",
         )}
       >
