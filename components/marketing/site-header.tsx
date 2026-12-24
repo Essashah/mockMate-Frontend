@@ -6,6 +6,7 @@ import { useState } from "react";
 
 import { Logo } from "@/components/logo";
 import { ctaStyles } from "@/components/marketing/cta";
+import { MobileMenu } from "@/components/marketing/mobile-menu";
 import { useActiveSection } from "@/components/marketing/use-active-section";
 import { cx } from "@/lib/cx";
 
@@ -67,12 +68,15 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-1 sm:gap-2">
-          <Link href="/login" className={ctaStyles("quiet", "sm")}>
+          <Link href="/login" className={cx(ctaStyles("quiet", "sm"), "hidden sm:inline-flex")}>
             Log in
           </Link>
           <Link href="/signup" className={ctaStyles("solid", "sm")}>
             Start free
           </Link>
+          <div className="md:hidden">
+            <MobileMenu links={NAV} />
+          </div>
         </div>
       </div>
     </header>
