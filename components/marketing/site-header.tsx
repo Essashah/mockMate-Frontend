@@ -13,7 +13,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-white/[0.07] bg-ink-950/75 backdrop-blur-xl">
       <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
-        <Logo tone="light" />
+        <Logo tone="light" animated />
 
         <nav aria-label="Sections" className="hidden md:block">
           <ul className="flex items-center gap-9 text-sm text-bone-muted">
