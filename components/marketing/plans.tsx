@@ -1,0 +1,93 @@
+import Link from "next/link";
+
+import { Reveal } from "@/components/marketing/motion";
+import { SectionHeading } from "@/components/marketing/section-heading";
+import { buttonStyles } from "@/components/ui/button";
+
+// Mirrors the feature table in the backend's MVP plan. Keep both in step.
+const FEATURES = [
+  {
+    name: "Topic practice",
+    detail: "Marked instantly, with worked answers",
+    free: "10 questions a day",
+    paid: "Unlimited",
+  },
+  {
+    name: "Full timed papers",
+    detail: "In the real exam format",
+    free: "1 a month",
+    paid: "Unlimited",
+  },
+  {
+    name: "Progress by topic",
+    detail: "How you are doing across the syllabus",
+    free: "Basic scores",
+    paid: "Predicted grade, weak-topic dashboard and practice plan",
+  },
+  {
+    name: "AI tutor",
+    detail: "Ask why any step works",
+    free: "Not included",
+    paid: "Included",
+  },
+];
+
+export function Plans() {
+  return (
+    <section aria-labelledby="plans" className="scroll-mt-16 border-t border-stone-200 bg-white">
+      <div className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+        <SectionHeading
+          id="plans"
+          eyebrow="Plans"
+          title="Start free. Stay free if it is enough."
+          lede="The free plan is built to be useful on its own. Paid adds unlimited practice, a predicted grade and the tutor."
+        />
+
+        <Reveal delay={0.1} className="mt-14 lg:mt-20">
+          <div className="overflow-x-auto rounded-2xl border border-stone-200">
+            <table className="w-full min-w-[36rem] border-collapse text-left">
+              <caption className="sr-only">What the free and paid plans include</caption>
+              <thead>
+                <tr className="border-b border-stone-200 align-bottom">
+                  <th scope="col" className="w-2/5 p-5 sm:p-6">
+                    <span className="sr-only">Feature</span>
+                  </th>
+                  <th scope="col" className="p-5 sm:p-6">
+                    <p className="font-display text-3xl font-normal text-slate-900">Free</p>
+                    <p className="mt-1 text-sm font-normal text-slate-500">Open to everyone now</p>
+                  </th>
+                  <th scope="col" className="bg-stone-50 p-5 sm:p-6">
+                    <p className="font-display text-3xl font-normal text-slate-900">Paid</p>
+                    <p className="mt-1 text-sm font-normal text-slate-500">Coming after the pilot</p>
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-stone-200">
+                {FEATURES.map((feature) => (
+                  <tr key={feature.name} className="align-top">
+                    <th scope="row" className="p-5 font-normal sm:p-6">
+                      <p className="font-medium text-slate-900">{feature.name}</p>
+                      <p className="mt-1 text-sm text-slate-500">{feature.detail}</p>
+                    </th>
+                    <td className="p-5 text-slate-700 sm:p-6">{feature.free}</td>
+                    <td className="bg-stone-50 p-5 text-slate-900 sm:p-6">{feature.paid}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Reveal>
+
+        <Reveal delay={0.15} className="mt-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+          <p className="max-w-md text-sm text-slate-500">
+            Everything is free while we run the pilot with our partner school. You will hear from us before anything
+            changes.
+          </p>
+          <Link href="/signup" className={buttonStyles({ className: "h-12 bg-slate-900 px-7 hover:bg-slate-800" })}>
+            Create a free account
+          </Link>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
